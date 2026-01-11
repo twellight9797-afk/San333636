@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ကျွန်ုပ်၏ တစ်နေ့တာ လုပ်ငန်းဆောင်တာများ</title>
+    <style>
+        /* CSS ဖြင့် ပုံစံထုတ်ခြင်း */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        .container {
+            background: white;
+            width: 350px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #333; }
+        .input-group { display: flex; }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        button#add-btn {
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        ul { list-style: none; padding: 0; margin-top: 20px; }
+        li {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        li:last-child { border-bottom: none; }
+        .delete-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>To-Do List</h2>
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="အလုပ်အသစ်ထည့်ပါ...">
+        <button id="add-btn" onclick="addTask()">ပေါင်းထည့်မည်</button>
+    </div>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    // JavaScript ဖြင့် အလုပ်လုပ်ပုံကို ထိန်းချုပ်ခြင်း
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let taskValue = input.value;
+        
+        if (taskValue === "") {
+            alert("ကျေးဇူးပြု၍ အလုပ်တစ်ခုခု ရေးထည့်ပါ!");
+            return;
+        }
+
+        let ul = document.getElementById("taskList");
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+            <span>${taskValue}</span>
+            <button class="delete-btn" onclick="removeTask(this)">ဖျက်မည်</button>
+        `;
+
+        ul.appendChild(li);
+        input.value = ""; // Input box ကို ပြန်ရှင်းထုတ်ခြင်း
+    }
+
+    function removeTask(btn) {
+        let li = btn.parentElement;
+        li.remove();
+    }
+</script>
+
+</body>
+</html>
